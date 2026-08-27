@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YHAAKHIDHI BARBERING SALOON</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #101820;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .brand{display:flex;align-items:center;gap:12px;}
+        .barber-logo{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:gold;color:white;font-size:24px;box-shadow:wheat;border:2px solid #fff;}
+        .logo{display:flex;flex-direction:column;line-height:1.05;}
+        .logo span{color:gold;font-size:23px;font-weight:900;letter-spacing:1px;text-shadow:0 0 10px rgba(255,69,0,.55);}
+        .logo small{color:#fff;font-size:9px;letter-spacing:2px;margin-top:5px;}
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(20, 16, 32, 0.97);
+            box-shadow:wheat;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: gold;
+            font-size: 25px;
+            font-weight: 800;
+            text-shadow:wheat;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            padding: 0 10px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 8px 10px;
+            border-radius: 4px;
+            transition: .3s;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: gold;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background:gold;
+            transition: .3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .hero {
+            display: flex;
+            min-height: 88vh;
+            padding: 5%;
+            align-items: center;
+            background:
+                black
+                url('barber-hero.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .hero-content h1 span {
+            color: gold;
+            display: block;
+            text-shadow:wheat;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            max-width: 650px;
+            color: #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: gold;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: .3s;
+            border: 2px solid transparent;
+            margin-right: 15px;
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color:gold;
+            transform: translateY(-3px);
+            box-shadow:wheat;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid gold;
+        }
+
+        .btn-outline:hover {
+            background: gold;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .img-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow:wheat;
+            transition: .3s;
+            width: 400px;
+            height: 400px;
+            background: #202f3b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-container:hover {
+            transform: translateY(-10px);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        section {
+            padding: 80px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        .section-title h2 span {
+            color: gold;
+        }
+
+        .section-title p {
+            color: #aaa;
+            max-width: 700px;
+            margin: auto;
+            font-size: 1.1rem;
+        }
+
+        .about-content,
+        .contact-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text,
+        .contact-info {
+            flex: 1;
+        }
+
+        .about-text h3,
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .about-text p,
+        .contact-info p {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: rgba(30,30,30,.65);
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .info-section h4 {
+            color: gold;
+            margin-bottom: 10px;
+        }
+
+        .services-grid,
+        .gallery-grid,
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card,
+        .testimonial-card {
+            background: #17232d;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: .3s;
+            border: 1px solid #333;
+        }
+
+        .service-card:hover,
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color:gold;
+            box-shadow:wheat;
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            color:gold;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p,
+        .testimonial-card p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        .price {
+            display: block;
+            color:gold;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .gallery-card {
+            height: 300px;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid #333;
+            background: #17232d;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .testimonial-card {
+            text-align: left;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 5rem;
+            color: rgba(255,69,0,.2);
+            position: absolute;
+            top: 5px;
+            left: 20px;
+            line-height: 1;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 18px;
+        }
+
+        .testimonial-card h4 {
+            color: gold;
+            text-align: right;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background:black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color:gold;
+        }
+
+        .contact-form {
+            flex: 1;
+            background: #17232d;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #202f3b;
+            border: 1px solid #333;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        footer {
+            background: #101820;
+            padding: 50px 5% 20px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .footer-links a:hover {
+            color:gold;
+            padding-left: 5px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #202f3b;
+            border-radius: 50%;
+            color: white;
+            transition: .3s;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            background: gold;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: .9rem;
+        }
+
+        @media (max-width: 850px) {
+            .brand{justify-content:center;}
+            .logo span{font-size:20px;}
+            nav, .hero, .about-content, .contact-container {
+                flex-direction: column;
+            }
+
+            nav {
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+
+            .img-container {
+                width: 330px;
+                height: 330px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="brand"><div class="barber-logo"><i class="fas fa-scissors"></i></div><div class="logo"><span>YHAAKHIDHI</span><small>BARBERING SALOON</small></div></div>
+        <ul class="nav-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#testimonials">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to <span>YHAAKHIDHI BARBERING SALOON</span></h1>
+            <p>
+                Your style, our passion. We provide quality haircuts, beard grooming,
+                styling and professional barbering services in a clean and comfortable environment.
+            </p>
+            <div>
+                <a href="#services" class="btn">Our Services</a>
+                <a href="#contact" class="btn btn-outline">Book Now</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="img-container">
+                <img src="IMG-20260823-WA0016.jpg" alt="YHAAKHIDHI Barbering Saloon">
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="section-title">
+            <h2>About <span>YHAAKHIDHI</span></h2>
+            <p>Professional grooming with style, confidence and excellent customer service.</p>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <div class="info-section">
+                    <h3>Who We Are</h3>
+                    <p>
+                        YHAAKHIDHI Barbering Saloon is a modern grooming destination dedicated
+                        to helping clients look sharp and feel confident. Our barbers focus on
+                        neat cuts, creative styles and excellent customer care.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Our Mission</h3>
+                    <p>
+                        To provide affordable, stylish and professional barbering services while
+                        creating a welcoming environment for every customer.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>Why Choose Us?</h3>
+                    <p>✔ Skilled and friendly barbers</p>
+                    <p>✔ Clean and comfortable environment</p>
+                    <p>✔ Modern hairstyles and classic cuts</p>
+                    <p>✔ Quality service at affordable prices</p>
+                </div>
+            </div>
+
+            <div class="about-image">
+                <div class="img-container">
+                    <img src="IMG-20260823-WA0021.jpg" alt="Barber shop">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-title">
+            <h2>Our <span>Services</span></h2>
+            <p>Choose from our professional grooming and barbering services.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-scissors"></i></div>
+                <h3>Haircut</h3>
+                <p>Neat and stylish haircuts designed to match your preferred look.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Beard Grooming</h3>
+                <p>Professional beard trimming, shaping and grooming for a clean finish.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-spray-can-sparkles"></i></div>
+                <h3>Hair Styling</h3>
+                <p>Creative styling and finishing for special occasions or everyday looks.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-child"></i></div>
+                <h3>Kids Haircut</h3>
+                <p>Comfortable and friendly haircut services for children.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-face-smile"></i></div>
+                <h3>Hair & Beard Package</h3>
+                <p>A complete grooming package combining a fresh haircut and beard treatment.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-crown"></i></div>
+                <h3>Premium Grooming</h3>
+                <p>Extra attention and finishing for customers who want a complete premium look.</p>
+                <span class="price">Affordable Prices</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="section-title">
+            <h2>Photo <span>Gallery</span></h2>
+            <p>A look at our barbering styles and grooming environment.</p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-card"><img src="IMG-20260823-WA0014.jpg" alt="Barbering style 1"></div>
+            <div class="gallery-card"><img src="IMG-20260823-WA0025.jpg" alt="Barbering style 2"></div>
+            <div class="gallery-card"><img src="IMG-20260823-WA0033.jpg" alt="Barbering style 3"></div>
+            <div class="gallery-card"><img src="IMG-20260823-WA0038.jpg" alt="Barbering style 4"></div>
+            <div class="gallery-card"><img src="IMG-20260823-WA0020.jpg" alt="Barbering style 5"></div>
+            <div class="gallery-card"><img src="IMG-20260824-WA0015.jpg" alt="Barbering style 6"></div>
+            <div class="gallery-card"><img src="IMG-20260824-WA0013.jpg" alt="Barbering style 6"></div>
+            <div class="gallery-card"><img src="IMG-20260824-WA0009.jpg" alt="Barbering style 6"></div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="section-title">
+            <h2>Customer <span>Reviews</span></h2>
+            <p>What our customers say about YHAAKHIDHI Barbering Saloon.</p>
+        </div>
+
+        <div class="testimonials-container">
+            <div class="testimonial-card">
+                <p>The haircut was neat and exactly the style I wanted. I will definitely come again.</p>
+                <h4>- Happy Customer</h4>
+            </div>
+
+            <div class="testimonial-card">
+                <p>Very friendly service and a clean environment. The barber did an excellent job.</p>
+                <h4>- Satisfied Customer</h4>
+            </div>
+
+            <div class="testimonial-card">
+                <p>YHAAKHIDHI gives me a fresh look every time. Great service and professional work.</p>
+                <h4>- Regular Customer</h4>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="section-title">
+            <h2>Contact <span>Us</span></h2>
+            <p>Book an appointment or contact us for more information.</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Let's Connect</h3>
+                <p>
+                    Visit YHAAKHIDHI Barbering Saloon for your next fresh cut.
+                    We are ready to give you a clean, confident and stylish look.
+                </p>
+
+                <div class="contact-methods">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>056985505</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>jameseseshun115@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Ghana-Axim</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p>Monday - Saturday: 8:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="social-icons">
+                    <a href="https://facebook.com/Mummies 11"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/Mummies 11"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/Mummies 11"><i class="fab fa-tiktok"></i></a>
+                    <a href="https:wa.me/+233256985505?text=Hello%20I%20ahave%20a%question"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service">Select Service</label>
+                        <select id="service">
+                            <option>Haircut</option>
+                            <option>Beard Grooming</option>
+                            <option>Hair Styling</option>
+                            <option>Kids Haircut</option>
+                            <option>Hair & Beard Package</option>
+                            <option>Premium Grooming</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" placeholder="Enter your message or preferred appointment time"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Book Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>YHAAKHIDHI BARBERING SALOON</h3>
+                <p>Fresh cuts. Sharp styles. Confident you.</p>
+
+                <div class="social-icons">
+                    <a href="https://facebook.com/Mummies 11"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://instagram.com/Mummies 11"><i class="fab fa-instagram"></i></a>
+                    <a href="https://tiktok.com/Mummies 11"><i class="fab fa-tiktok"></i></a>
+                    <a href="https:wa.me/+233256985505?text=Hello%20I%20ahave%20a%question"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Promise</h3>
+                <p>Quality grooming, professional service and a fresh look for every customer.</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 YHAAKHIDHI Barbering Saloon. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
